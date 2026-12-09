@@ -12,4 +12,5 @@ Lorenzo Polverino
 **Integrantes:**
 Thiago Aponte
 David Marquez
+
 **Año:** **2026-2027**
