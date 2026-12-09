@@ -1,10 +1,14 @@
 # McKingYa
 Trabajo de Laboratorio.
+
 Escuela: Tecnica Nro 12 Gral. José de San Martin
+
 **Curso:** 5° 8°
+
 **Profesores:**
 Luis Duran
 Lorenzo Polverino
-Integrantes:
+
+**Integrantes:**
 Thiago Aponte
 David Marquez
