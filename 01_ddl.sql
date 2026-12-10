@@ -1,1 +1,10 @@
+CREATE DATABASE IF NOT EXISTS 5to_McKingYa
+USE 5to_McKingYa;
 
+-- Tabla Cliente
+CREATE TABLE Cliente (
+    idCliente INT AUTO_INCREMENT PRIMARY KEY,
+    nombre VARCHAR(45) NOT NULL,
+    apellido VARCHAR(45) NOT NULL,
+    email VARCHAR(100) NOT NULL UNIQUE
+);
