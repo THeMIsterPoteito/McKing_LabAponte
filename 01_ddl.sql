@@ -58,3 +58,24 @@ CREATE TABLE CadenaProducto (
     FOREIGN KEY (idProducto) REFERENCES Producto(idProducto),
     FOREIGN KEY (idCategoria, idCadena) REFERENCES Categoria(idCategoria, idCadena)
 );
+
+-- Componentes de un combo. El producto seleccionado puede pertenecer a la misma cadena que el combo.
+CREATE TABLE ComboComponente (
+    idCombo INT NOT NULL,-- Tabla Cadena
+    idComponente INT NOT NULL,
+    cantidad INT NOT NULL CHECK (cantidad > 0),
+    PRIMARY KEY (idCombo, idComponente),
+    FOREIGN KEY (idCombo) REFERENCES CadenaProducto(idCadenaProducto) ON DELETE CASCADE,
+    FOREIGN KEY (idComponente) REFERENCES CadenaProducto(idCadenaProducto)
+);
+
+-- Tabla Categoria
+CREATE TABLE Categoria (
+    idCategoria INT AUTO_INCREMENT PRIMARY KEY,
+    idCadena INT NOT NULL,
+    nombre VARCHAR(45) NOT NULL,
+    activa BOOLEAN NOT NULL DEFAULT TRUE,
+    UNIQUE (idCadena, nombre),
+    UNIQUE (idCategoria, idCadena),
+    FOREIGN KEY (idCadena) REFERENCES Cadena(idCadena)
+);
