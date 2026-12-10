@@ -26,3 +26,12 @@ CREATE TABLE Categoria (
     UNIQUE (idCategoria, idCadena),
     FOREIGN KEY (idCadena) REFERENCES Cadena(idCadena)
 );
+
+-- Tabla Producto
+-- Contiene los productos. El precio pertenece a la cadena.
+CREATE TABLE Producto (
+    idProducto INT AUTO_INCREMENT PRIMARY KEY,
+    nombre VARCHAR(100) NOT NULL UNIQUE,
+    tipo ENUM('PRODUCTO', 'COMBO') NOT NULL,
+    descripcion VARCHAR(255)
+);
