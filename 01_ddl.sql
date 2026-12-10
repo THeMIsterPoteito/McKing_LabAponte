@@ -35,3 +35,26 @@ CREATE TABLE Producto (
     tipo ENUM('PRODUCTO', 'COMBO') NOT NULL,
     descripcion VARCHAR(255)
 );
+
+CREATE TABLE Cadena (
+    idCadena INT AUTO_INCREMENT PRIMARY KEY,
+    nombre VARCHAR(45) NOT NULL UNIQUE,
+    activo BOOLEAN NOT NULL DEFAULT TRUE
+);
+
+-- Tabla intermedia: separa un mismo producto por cadena y mantiene su precio,
+-- imagen y disponibilidad propios.
+CREATE TABLE CadenaProducto (
+    idCadenaProducto INT AUTO_INCREMENT PRIMARY KEY,
+    idCadena INT NOT NULL,
+    idProducto INT NOT NULL,
+    idCategoria INT NOT NULL,
+    precio DECIMAL(10,2) NOT NULL CHECK (precio >= 0),
+    urlImagen VARCHAR(255),
+    disponible BOOLEAN NOT NULL DEFAULT TRUE,
+    UNIQUE (idCadena, idProducto),
+    UNIQUE (idCadenaProducto, idCadena),
+    FOREIGN KEY (idCadena) REFERENCES Cadena(idCadena) ON DELETE CASCADE,
+    FOREIGN KEY (idProducto) REFERENCES Producto(idProducto),
+    FOREIGN KEY (idCategoria, idCadena) REFERENCES Categoria(idCategoria, idCadena)
+);
