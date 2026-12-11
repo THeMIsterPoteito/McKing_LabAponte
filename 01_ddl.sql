@@ -79,3 +79,31 @@ CREATE TABLE Categoria (
     UNIQUE (idCategoria, idCadena),
     FOREIGN KEY (idCadena) REFERENCES Cadena(idCadena)
 );
+
+-- Tabla Pedido
+CREATE TABLE Pedido (
+    idPedido INT AUTO_INCREMENT PRIMARY KEY,
+    idCliente INT NOT NULL,
+    idCadena INT NOT NULL,
+    fecha DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    estado VARCHAR(20) NOT NULL DEFAULT 'CONFIRMADO',
+    total DECIMAL(10,2) NOT NULL CHECK (total >= 0),
+    UNIQUE (idPedido, idCadena),
+    FOREIGN KEY (idCliente) REFERENCES Cliente(idCliente),
+    FOREIGN KEY (idCadena) REFERENCES Cadena(idCadena)
+);
+
+-- Una línea por producto o combo confirmado. Se conservan el nombre y el precio unitario del momento de confirmación aunque cambie el catálogo.
+CREATE TABLE PedidoLinea (
+    idLinea INT AUTO_INCREMENT PRIMARY KEY,
+    idPedido INT NOT NULL,
+    idCadena INT NOT NULL,
+    idCadenaProducto INT NOT NULL,
+    nombreItem VARCHAR(100) NOT NULL,
+    cantidad INT NOT NULL CHECK (cantidad > 0),
+    precioUnitario DECIMAL(10,2) NOT NULL CHECK (precioUnitario >= 0),
+    INDEX (idPedido),
+    INDEX (idCadenaProducto),
+    FOREIGN KEY (idPedido, idCadena) REFERENCES Pedido(idPedido, idCadena) ON DELETE CASCADE,
+    FOREIGN KEY (idCadenaProducto, idCadena) REFERENCES CadenaProducto(idCadenaProducto, idCadena)
+);
