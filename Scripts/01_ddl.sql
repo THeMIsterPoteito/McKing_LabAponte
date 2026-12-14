@@ -1,4 +1,4 @@
-CREATE DATABASE IF NOT EXISTS 5to_McKingYa
+CREATE DATABASE IF NOT EXISTS 5to_McKingYa;
 USE 5to_McKingYa;
 
 -- Tabla Cliente
