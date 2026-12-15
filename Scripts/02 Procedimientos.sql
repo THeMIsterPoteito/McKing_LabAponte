@@ -2,9 +2,7 @@ USE `5to_McKingYa`;
 
 DELIMITER ##
 
--- =========================================================
 -- CADENAS Y CATEGORIAS
--- =========================================================
 
 DROP PROCEDURE IF EXISTS crearCadena ##
 CREATE PROCEDURE crearCadena(
@@ -96,9 +94,7 @@ BEGIN
     WHERE idCategoria = unidCategoria;
 END ##
 
--- =========================================================
 -- PRODUCTOS, COMBOS Y CATALOGO
--- =========================================================
 
 DROP PROCEDURE IF EXISTS crearProducto ##
 CREATE PROCEDURE crearProducto(
@@ -318,9 +314,7 @@ BEGIN
     ORDER BY cc.idCombo, cc.idComponente;
 END ##
 
--- =========================================================
 -- CLIENTES Y PEDIDOS (TRANSACCION EN REPOSITORIO DAPPER)
--- =========================================================
 
 DROP PROCEDURE IF EXISTS obtenerClientePorId ##
 CREATE PROCEDURE obtenerClientePorId(
