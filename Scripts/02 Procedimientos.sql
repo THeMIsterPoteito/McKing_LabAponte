@@ -9,10 +9,14 @@ CREATE PROCEDURE crearCadena(
     unnombre VARCHAR(45)
 )
 BEGIN
-    INSERT INTO Cadena (nombre, activo)
-    VALUES (unnombre, TRUE);
+	IF unnombre IS NULL OR TRIM(unnombre) = '' THEN
+		SIGNAL SQLSTATE '45000'
+		SET MESSAGE_TEXT = 'El nombre de la cadena no puede estar vacio.';
+	END IF;
+		INSERT INTO Cadena (nombre, activo)
+		VALUES (unnombre, TRUE);
 
-    SELECT LAST_INSERT_ID() AS idCadena;
+		SELECT LAST_INSERT_ID() AS idCadena;
 END ##
 
 DROP PROCEDURE IF EXISTS editarCadena ##
@@ -22,12 +26,16 @@ CREATE PROCEDURE editarCadena(
     unactivo BOOLEAN
 )
 BEGIN
-    UPDATE Cadena
-    SET nombre = unnombre,
-        activo = unactivo
-    WHERE idCadena = unidCadena;
+	IF unnombre IS NULL OR TRIM(unnombre) = '' THEN
+		SIGNAL SQLSTATE '45000'
+        SET MESSAGE_TEXT = 'El nombre de la cadena no puede estar vacio.';
+	END IF;
+		UPDATE Cadena
+		SET nombre = unnombre,
+			activo = unactivo
+		WHERE idCadena = unidCadena;
 
-    SELECT ROW_COUNT() AS afectadas;
+		SELECT ROW_COUNT() AS afectadas;
 END ##
 
 DROP PROCEDURE IF EXISTS listarCadenas ##
@@ -63,10 +71,14 @@ CREATE PROCEDURE crearCategoria(
     unnombre VARCHAR(45)
 )
 BEGIN
-    INSERT INTO Categoria (idCadena, nombre, activa)
-    VALUES (unidCadena, unnombre, TRUE);
+	IF unnombre IS NULL OR TRIM(unnombre) = '' THEN
+		SIGNAL SQLSTATE '45000'
+		SET MESSAGE_TEXT = 'El nombre de la categoria no puede estar vacio.';
+	END IF;
+		INSERT INTO Categoria (idCadena, nombre, activa)
+		VALUES (unidCadena, unnombre, TRUE);
 
-    SELECT LAST_INSERT_ID() AS idCategoria;
+		SELECT LAST_INSERT_ID() AS idCategoria;
 END ##
 
 DROP PROCEDURE IF EXISTS editarCategoria ##
@@ -76,12 +88,16 @@ CREATE PROCEDURE editarCategoria(
     unactiva BOOLEAN
 )
 BEGIN
-    UPDATE Categoria
-    SET nombre = unnombre,
-        activa = unactiva
-    WHERE idCategoria = unidCategoria;
+	IF unnombre IS NULL OR TRIM(unnombre) = '' THEN
+		SIGNAL SQLSTATE '45000';
+		SET MESSAGE_TEXT = 'El nombre de la categoria no puede estar vacio.';
+    END IF;
+		UPDATE Categoria
+		SET nombre = unnombre,
+			activa = unactiva
+		WHERE idCategoria = unidCategoria;
 
-    SELECT ROW_COUNT() AS afectadas;
+		SELECT ROW_COUNT() AS afectadas;
 END ##
 
 DROP PROCEDURE IF EXISTS obtenerCategoriaPorId ##
@@ -103,10 +119,15 @@ CREATE PROCEDURE crearProducto(
     unadescripcion VARCHAR(255)
 )
 BEGIN
-    INSERT INTO Producto (nombre, tipo, descripcion)
-    VALUES (unnombre, untipo, unadescripcion);
+	IF unnombre IS NULL OR TRIM(unnombre) = '' THEN
+		SIGNAL SQLSTATE '45000';
+		SET MESSAGE_TEXT = 'El nombre del producto no puede estar vacio.';
+    END IF;
+    
+		INSERT INTO Producto (nombre, tipo, descripcion)
+		VALUES (unnombre, untipo, unadescripcion);
 
-    SELECT LAST_INSERT_ID() AS idProducto;
+		SELECT LAST_INSERT_ID() AS idProducto;
 END ##
 
 DROP PROCEDURE IF EXISTS editarProducto ##
@@ -116,12 +137,16 @@ CREATE PROCEDURE editarProducto(
     unadescripcion VARCHAR(255)
 )
 BEGIN
-    UPDATE Producto
-    SET nombre = unnombre,
-        descripcion = unadescripcion
-    WHERE idProducto = unidProducto;
+    IF unnombre IS NULL OR TRIM(unnombre) = '' THEN
+		SIGNAL SQLSTATE '45000';
+		SET MESSAGE_TEXT = 'El nombre del producto no puede estar vacio.';
+    END IF;
+		UPDATE Producto
+		SET nombre = unnombre,
+			descripcion = unadescripcion
+		WHERE idProducto = unidProducto;
 
-    SELECT ROW_COUNT() AS afectadas;
+		SELECT ROW_COUNT() AS afectadas;
 END ##
 
 DROP PROCEDURE IF EXISTS asignarProductoCadena ##
