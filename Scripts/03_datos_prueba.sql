@@ -5,7 +5,7 @@ INSERT INTO Cliente (idCliente, nombre, apellido, email) VALUES
 (2, 'Franco', 'Restelli', 'franco.restelli@ejemplo.com');
 
 INSERT INTO Cadena (idCadena, nombre, activo) VALUES
-(1, 'McKingYa', TRUE),
+(1, 'McDonalds', TRUE),
 (2, 'BurgerSur', TRUE);
 
 INSERT INTO Categoria (idCategoria, idCadena, nombre, activa) VALUES
