@@ -89,7 +89,7 @@ CREATE PROCEDURE editarCategoria(
 )
 BEGIN
 	IF unnombre IS NULL OR TRIM(unnombre) = '' THEN
-		SIGNAL SQLSTATE '45000';
+		SIGNAL SQLSTATE '45000'
 		SET MESSAGE_TEXT = 'El nombre de la categoria no puede estar vacio.';
     END IF;
 		UPDATE Categoria
@@ -120,7 +120,7 @@ CREATE PROCEDURE crearProducto(
 )
 BEGIN
 	IF unnombre IS NULL OR TRIM(unnombre) = '' THEN
-		SIGNAL SQLSTATE '45000';
+		SIGNAL SQLSTATE '45000'
 		SET MESSAGE_TEXT = 'El nombre del producto no puede estar vacio.';
     END IF;
     
@@ -138,7 +138,7 @@ CREATE PROCEDURE editarProducto(
 )
 BEGIN
     IF unnombre IS NULL OR TRIM(unnombre) = '' THEN
-		SIGNAL SQLSTATE '45000';
+		SIGNAL SQLSTATE '45000'
 		SET MESSAGE_TEXT = 'El nombre del producto no puede estar vacio.';
     END IF;
 		UPDATE Producto
