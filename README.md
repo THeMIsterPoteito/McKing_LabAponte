@@ -38,7 +38,7 @@ Copiar `appsettings.Example.json` a `appsettings.json` dentro de `src/McKingYa.A
 ```json
 {
   "ConnectionStrings": {
-    "McKingYaDb": "Server=localhost;Port=3306;Database=5to_McKingYa;Uid=root;Pwd=TU_PASSWORD;"
+    "McKingYaDb": "Server=localhost;Port=3306;Database=5to_McKingYa;Uid=root;Pwd=7008;"
   }
 }
 
